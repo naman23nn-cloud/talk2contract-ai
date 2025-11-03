@@ -42,7 +42,7 @@ ${customInstructions ? `IMPORTANT CUSTOM INSTRUCTIONS: ${customInstructions}` : 
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        model: 'google/gemini-2.5-flash',
+        model: 'openai/gpt-5-mini',
         messages: [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: `Generate a professional contract based on this information: ${transcription}` }
