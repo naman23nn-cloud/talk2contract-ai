@@ -60,35 +60,139 @@ export const ContractGenerator = ({ transcription }: ContractGeneratorProps) => 
     const margin = 20;
     const maxWidth = pageWidth - 2 * margin;
     
-    // Add title
-    doc.setFontSize(16);
+    // Add professional header with line
+    doc.setFontSize(18);
     doc.setFont(undefined, 'bold');
-    doc.text('CONTRACT AGREEMENT', pageWidth / 2, margin, { align: 'center' });
+    doc.text('CONTRACT AGREEMENT', pageWidth / 2, margin + 5, { align: 'center' });
+    
+    // Add horizontal line under title
+    doc.setLineWidth(0.5);
+    doc.line(margin, margin + 10, pageWidth - margin, margin + 10);
     
     // Add date
-    doc.setFontSize(10);
+    doc.setFontSize(9);
     doc.setFont(undefined, 'normal');
-    doc.text(`Generated: ${new Date().toLocaleDateString()}`, pageWidth / 2, margin + 10, { align: 'center' });
+    doc.text(`Generated: ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}`, pageWidth / 2, margin + 17, { align: 'center' });
     
-    // Add contract content
+    // Add contract content with professional spacing
     doc.setFontSize(11);
+    doc.setFont(undefined, 'normal');
     const lines = doc.splitTextToSize(contract, maxWidth);
     
-    let y = margin + 25;
+    let y = margin + 30;
     lines.forEach((line: string) => {
       if (y + 10 > pageHeight - margin) {
         doc.addPage();
-        y = margin;
+        y = margin + 10;
       }
       doc.text(line, margin, y);
-      y += 7;
+      y += 6;
     });
+    
+    // Add footer line on last page
+    const finalY = Math.min(y + 10, pageHeight - margin - 5);
+    doc.setLineWidth(0.3);
+    doc.line(margin, finalY, pageWidth - margin, finalY);
     
     doc.save(`contract-${Date.now()}.pdf`);
     
     toast({
-      title: "Downloaded",
+      title: "PDF Downloaded",
       description: "Contract has been saved as PDF",
+    });
+  };
+
+  const downloadAsImage = () => {
+    // Create a canvas to render the contract
+    const content = document.getElementById('contract-content');
+    if (!content) return;
+    
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    
+    // Set canvas size for high quality
+    canvas.width = 1200;
+    canvas.height = Math.max(1600, content.scrollHeight * 2);
+    
+    // White background
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    // Professional title
+    ctx.fillStyle = '#1a1a1a';
+    ctx.font = 'bold 32px serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('CONTRACT AGREEMENT', canvas.width / 2, 80);
+    
+    // Title underline
+    ctx.strokeStyle = '#1a1a1a';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(100, 100);
+    ctx.lineTo(canvas.width - 100, 100);
+    ctx.stroke();
+    
+    // Date
+    ctx.font = '14px sans-serif';
+    ctx.fillStyle = '#666';
+    const dateText = `Generated: ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}`;
+    ctx.fillText(dateText, canvas.width / 2, 130);
+    
+    // Contract content
+    ctx.font = '16px serif';
+    ctx.fillStyle = '#1a1a1a';
+    ctx.textAlign = 'left';
+    
+    const lines = contract.split('\n');
+    let y = 180;
+    const lineHeight = 24;
+    const maxWidth = canvas.width - 200;
+    
+    lines.forEach(line => {
+      const words = line.split(' ');
+      let currentLine = '';
+      
+      words.forEach(word => {
+        const testLine = currentLine + word + ' ';
+        const metrics = ctx.measureText(testLine);
+        
+        if (metrics.width > maxWidth && currentLine !== '') {
+          ctx.fillText(currentLine, 100, y);
+          currentLine = word + ' ';
+          y += lineHeight;
+        } else {
+          currentLine = testLine;
+        }
+      });
+      
+      ctx.fillText(currentLine, 100, y);
+      y += lineHeight;
+    });
+    
+    // Footer line
+    ctx.strokeStyle = '#ccc';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(100, y + 20);
+    ctx.lineTo(canvas.width - 100, y + 20);
+    ctx.stroke();
+    
+    // Footer text
+    ctx.font = '12px sans-serif';
+    ctx.fillStyle = '#999';
+    ctx.textAlign = 'center';
+    ctx.fillText('This document was automatically generated', canvas.width / 2, y + 45);
+    
+    // Download
+    const link = document.createElement('a');
+    link.download = `contract-${Date.now()}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    
+    toast({
+      title: "Image Downloaded",
+      description: "Contract has been saved as PNG",
     });
   };
 
@@ -120,27 +224,42 @@ export const ContractGenerator = ({ transcription }: ContractGeneratorProps) => 
           </Button>
           
           {contract && (
-            <Button
-              onClick={downloadContract}
-              variant="outline"
-              className="border-border"
-            >
-              <Download className="h-4 w-4 mr-2" />
-              Download PDF
-            </Button>
+            <>
+              <Button
+                onClick={downloadContract}
+                variant="outline"
+                className="border-border"
+              >
+                <Download className="h-4 w-4 mr-2" />
+                PDF
+              </Button>
+              <Button
+                onClick={downloadAsImage}
+                variant="outline"
+                className="border-border"
+              >
+                <Download className="h-4 w-4 mr-2" />
+                Image
+              </Button>
+            </>
           )}
         </div>
       </div>
       
       <ScrollArea className="h-[400px] w-full rounded-md border border-border p-4">
         {contract ? (
-          <div id="contract-content" className="bg-background p-6">
-            <h3 className="text-lg font-bold text-center mb-2">CONTRACT AGREEMENT</h3>
-            <p className="text-xs text-center text-muted-foreground mb-6">
-              Generated: {new Date().toLocaleDateString()}
+          <div id="contract-content" className="bg-white p-12 shadow-sm">
+            <div className="border-b-2 border-gray-800 pb-3 mb-6">
+              <h3 className="text-2xl font-bold text-center text-gray-900 tracking-wide">CONTRACT AGREEMENT</h3>
+            </div>
+            <p className="text-xs text-center text-gray-600 mb-8 font-medium">
+              Generated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
             </p>
-            <div className="text-foreground whitespace-pre-wrap leading-relaxed text-sm">
+            <div className="text-gray-900 whitespace-pre-wrap leading-relaxed text-sm font-serif max-w-4xl mx-auto">
               {contract}
+            </div>
+            <div className="border-t border-gray-300 mt-8 pt-4">
+              <p className="text-xs text-center text-gray-500">This document was automatically generated</p>
             </div>
           </div>
         ) : (
