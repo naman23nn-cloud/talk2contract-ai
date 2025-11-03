@@ -32,9 +32,14 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
       }
       // Subheadings: lines with colons like "Parties:", "Effective Date:", etc.
       if (line.includes(':') && !line.startsWith(' ')) {
+        const colonIndex = line.indexOf(':');
+        const label = line.substring(0, colonIndex + 1);
+        const content = line.substring(colonIndex + 1);
+        
         return (
-          <p key={index} className="font-bold mt-2 mb-1">
-            {line}
+          <p key={index} className="mt-2 mb-1">
+            <span className="font-bold">{label}</span>
+            {content && <span className="italic">{content}</span>}
           </p>
         );
       }
