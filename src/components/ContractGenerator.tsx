@@ -6,6 +6,7 @@ import { Sparkles, Download, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { jsPDF } from "jspdf";
+import html2canvas from "html2canvas";
 
 interface ContractGeneratorProps {
   transcription: string;
@@ -53,17 +54,28 @@ export const ContractGenerator = ({ transcription }: ContractGeneratorProps) => 
     }
   };
 
-  const downloadContract = () => {
+  const downloadAsPDF = () => {
     const doc = new jsPDF();
     const pageWidth = doc.internal.pageSize.getWidth();
     const pageHeight = doc.internal.pageSize.getHeight();
     const margin = 20;
     const maxWidth = pageWidth - 2 * margin;
     
-    // Split contract text into lines that fit the page width
+    // Add title
+    doc.setFontSize(16);
+    doc.setFont(undefined, 'bold');
+    doc.text('CONTRACT AGREEMENT', pageWidth / 2, margin, { align: 'center' });
+    
+    // Add date
+    doc.setFontSize(10);
+    doc.setFont(undefined, 'normal');
+    doc.text(`Generated: ${new Date().toLocaleDateString()}`, pageWidth / 2, margin + 10, { align: 'center' });
+    
+    // Add contract content
+    doc.setFontSize(11);
     const lines = doc.splitTextToSize(contract, maxWidth);
     
-    let y = margin;
+    let y = margin + 25;
     lines.forEach((line: string) => {
       if (y + 10 > pageHeight - margin) {
         doc.addPage();
@@ -76,9 +88,37 @@ export const ContractGenerator = ({ transcription }: ContractGeneratorProps) => 
     doc.save(`contract-${Date.now()}.pdf`);
     
     toast({
-      title: "Downloaded",
+      title: "PDF Downloaded",
       description: "Contract has been saved as PDF",
     });
+  };
+
+  const downloadAsImage = async () => {
+    const element = document.getElementById('contract-content');
+    if (!element) return;
+    
+    try {
+      const canvas = await html2canvas(element, {
+        backgroundColor: '#ffffff',
+        scale: 2,
+      });
+      
+      const link = document.createElement('a');
+      link.download = `contract-${Date.now()}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      
+      toast({
+        title: "Image Downloaded",
+        description: "Contract has been saved as PNG",
+      });
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to generate image",
+        variant: "destructive",
+      });
+    }
   };
 
   return (
@@ -109,22 +149,38 @@ export const ContractGenerator = ({ transcription }: ContractGeneratorProps) => 
           </Button>
           
           {contract && (
-            <Button
-              onClick={downloadContract}
-              variant="outline"
-              className="border-border"
-            >
-              <Download className="h-4 w-4 mr-2" />
-              Download
-            </Button>
+            <>
+              <Button
+                onClick={downloadAsPDF}
+                variant="outline"
+                className="border-border"
+              >
+                <Download className="h-4 w-4 mr-2" />
+                PDF
+              </Button>
+              <Button
+                onClick={downloadAsImage}
+                variant="outline"
+                className="border-border"
+              >
+                <Download className="h-4 w-4 mr-2" />
+                Image
+              </Button>
+            </>
           )}
         </div>
       </div>
       
       <ScrollArea className="h-[400px] w-full rounded-md border border-border p-4">
         {contract ? (
-          <div className="text-foreground whitespace-pre-wrap leading-relaxed font-mono text-sm">
-            {contract}
+          <div id="contract-content" className="bg-background p-6">
+            <h3 className="text-lg font-bold text-center mb-2">CONTRACT AGREEMENT</h3>
+            <p className="text-xs text-center text-muted-foreground mb-6">
+              Generated: {new Date().toLocaleDateString()}
+            </p>
+            <div className="text-foreground whitespace-pre-wrap leading-relaxed text-sm">
+              {contract}
+            </div>
           </div>
         ) : (
           <p className="text-muted-foreground text-center py-8">
