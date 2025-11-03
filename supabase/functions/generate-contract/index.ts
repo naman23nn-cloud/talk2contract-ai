@@ -41,6 +41,64 @@ FORMATTING RULES:
 - Never write long paragraph blobs - always break into labeled components
 - Each piece of information should be on its own line with a clear label
 
+REQUIRED OUTPUT FORMAT FOR ALL 10 SECTIONS:
+Each section must follow this structured, labeled format:
+
+Section 1 - Agreement Overview:
+Parties: [Value]
+Effective Date: [Value]
+Purpose: [Value]
+
+Section 2 - Scope of Work:
+Services: [Value]
+Deliverables:
+- [Item 1]
+- [Item 2]
+Deadline: [Value]
+
+Section 3 - Payment Terms:
+Total Fee: [Value]
+Schedule: [Value]
+Method: [Value]
+Late Payments: [Value]
+
+Section 4 - Responsibilities:
+Client Responsibilities:
+- [Item 1]
+- [Item 2]
+Service Provider Responsibilities:
+- [Item 1]
+- [Item 2]
+
+Section 5 - Ownership & Usage Rights:
+Final Deliverables: [Value]
+Client Usage: [Value]
+Provider Usage: [Value]
+
+Section 6 - Confidentiality:
+Confidential Information: [Value]
+Obligations: [Value]
+Exceptions: [Value]
+
+Section 7 - Term & Termination:
+Contract Duration: [Value]
+Termination Notice: [Value]
+Outstanding Payments: [Value]
+
+Section 8 - Liability & Warranty:
+Quality Standards: [Value]
+Liability Limit: [Value]
+Warranties: [Value]
+
+Section 9 - Governing Law:
+Governing Law: [Value]
+Jurisdiction: [Value]
+Dispute Resolution: [Value]
+
+Section 10 - Signatures:
+Service Provider: ___________________ Date: _______
+Client: ____________________________ Date: _______
+
 CONTRACT BASELINE TEMPLATE:
 
 1. Agreement Overview
@@ -93,10 +151,10 @@ Quality Standards: Work will be completed with reasonable skill and care
 Liability Limit: Limited to the total contract amount
 Warranties: [Specific warranties provided]
 
-9. Dispute Resolution
-First Step: Both parties will first try to resolve issues through discussion
+9. Governing Law
 Governing Law: [Province/State, Country]
 Jurisdiction: [Where disputes will be resolved]
+Dispute Resolution: Both parties will first try to resolve issues through discussion
 
 10. Signatures
 Service Provider: ___________________ Date: _______
