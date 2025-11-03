@@ -23,7 +23,7 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
       // Main headings: lines starting with numbers like "1.", "2.", etc.
       if (/^\d+\.\s+/.test(line)) {
         return (
-          <div key={index} className="bg-yellow-200 px-3 py-2 mt-6 mb-3 rounded">
+          <div key={index} className="bg-gray-200 px-3 py-2 mt-6 mb-3 rounded">
             <p className="font-extrabold text-[18px] text-gray-900 uppercase">
               {line}
             </p>
