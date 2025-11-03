@@ -32,6 +32,9 @@ CRITICAL INSTRUCTIONS:
 4. Use [Placeholder] format for any missing critical information
 5. Maintain formal, legally sound language throughout
 6. Keep the section numbering and headers exactly as shown
+7. DO NOT add sub-numbering (no 1.1, 1.2, 8.1, 8.2, etc.)
+8. Keep each section as a simple, clean paragraph or short list
+9. Avoid creating nested sub-sections or complex hierarchies
 
 CONTRACT BASELINE TEMPLATE:
 
@@ -85,6 +88,10 @@ INSTRUCTIONS FOR MAPPING:
 - If services are mentioned, detail them in section 2 (Scope of Work)
 - Use reasonable defaults for standard clauses if not mentioned
 - Keep all sections even if some remain with placeholders
+- DO NOT create sub-sections with decimal numbering (avoid 1.1, 2.1, 8.1, etc.)
+- Write each section as clean, simple prose without nested structures
+- If multiple points are needed within a section, use simple bullet points or flowing sentences
+- Keep the contract clean and readable, not over-structured
 
 ${customInstructions ? `\n\nADDITIONAL CUSTOM REQUIREMENTS:\n${customInstructions}` : ''}`;
 
