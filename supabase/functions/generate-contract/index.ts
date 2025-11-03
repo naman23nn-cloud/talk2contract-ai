@@ -42,27 +42,28 @@ FORMATTING RULES:
 - Each piece of information should be on its own line with a clear label
 
 REQUIRED OUTPUT FORMAT FOR ALL 10 SECTIONS:
-Each section must follow this structured, labeled format:
+Each section must follow this structured, labeled format.
+CRITICAL: All main section headings MUST be in ALL CAPS.
 
-1. Agreement Overview
+1. AGREEMENT OVERVIEW
 Parties: [Value]
 Effective Date: [Value]
 Purpose: [Value]
 
-2. Scope of Work
+2. SCOPE OF WORK
 Services: [Value]
 Deliverables:
 - [Item 1]
 - [Item 2]
 Deadline: [Value]
 
-3. Payment Terms
+3. PAYMENT TERMS
 Total Fee: [Value]
 Schedule: [Value]
 Method: [Value]
 Late Payments: [Value]
 
-4. Responsibilities
+4. RESPONSIBILITIES
 Client Responsibilities:
 - [Item 1]
 - [Item 2]
@@ -70,32 +71,32 @@ Service Provider Responsibilities:
 - [Item 1]
 - [Item 2]
 
-5. Ownership & Usage Rights
+5. OWNERSHIP & USAGE RIGHTS
 Final Deliverables: [Value]
 Client Usage: [Value]
 Provider Usage: [Value]
 
-6. Confidentiality
+6. CONFIDENTIALITY
 Confidential Information: [Value]
 Obligations: [Value]
 Exceptions: [Value]
 
-7. Term & Termination
+7. TERM & TERMINATION
 Contract Duration: [Value]
 Termination Notice: [Value]
 Outstanding Payments: [Value]
 
-8. Liability & Warranty
+8. LIABILITY & WARRANTY
 Quality Standards: [Value]
 Liability Limit: [Value]
 Warranties: [Value]
 
-9. Governing Law
+9. GOVERNING LAW
 Governing Law: [Value]
 Jurisdiction: [Value]
 Dispute Resolution: [Value]
 
-10. Signatures
+10. SIGNATURES
 Service Provider: ___________________ Date: _______
 Client: ____________________________ Date: _______
 
