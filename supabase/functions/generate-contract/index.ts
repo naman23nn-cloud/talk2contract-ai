@@ -107,7 +107,6 @@ ${customInstructions ? `\n\nADDITIONAL CUSTOM REQUIREMENTS:\n${customInstruction
           { role: 'system', content: systemPrompt },
           { role: 'user', content: `Map the following transcribed information into the structured contract template: ${transcription}` }
         ],
-        temperature: 0.7,
       }),
     });
 
