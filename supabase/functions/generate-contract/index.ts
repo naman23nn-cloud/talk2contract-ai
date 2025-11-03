@@ -33,8 +33,13 @@ CRITICAL INSTRUCTIONS:
 5. Maintain formal, legally sound language throughout
 6. Keep the section numbering and headers exactly as shown
 7. DO NOT add sub-numbering (no 1.1, 1.2, 8.1, 8.2, etc.)
-8. Keep each section as a simple, clean paragraph or short list
-9. Avoid creating nested sub-sections or complex hierarchies
+
+FORMATTING RULES:
+- Use "Label: Value" format consistently (e.g., "Parties: John Doe and Jane Smith")
+- Break information into separate lines with clear labels
+- Use bullet points with dashes (-) when listing multiple items
+- Never write long paragraph blobs - always break into labeled components
+- Each piece of information should be on its own line with a clear label
 
 CONTRACT BASELINE TEMPLATE:
 
@@ -44,8 +49,12 @@ Effective Date: [Date]
 Purpose: Outline the services, deliverables, and terms of this agreement.
 
 2. Scope of Work
-Describe what services will be provided, including deliverables, quantity, and deadlines.
-Example: "4 podcast episodes, 24 short reels, and 1 trailer produced over 3 months."
+Services: [Description of services]
+Deliverables:
+- [Deliverable 1]
+- [Deliverable 2]
+- [Deliverable 3]
+Deadline: [Date or timeframe]
 
 3. Payment Terms
 Total Fee: [Amount]
@@ -54,27 +63,40 @@ Method: [e.g., Stripe, Bank Transfer]
 Late Payments: [Penalty or grace period if any]
 
 4. Responsibilities
-Client: Provide all materials, approvals, and timely feedback.
-Service Provider: Deliver services with professional care and on schedule.
+Client Responsibilities:
+- Provide all necessary materials
+- Give timely feedback and approvals
+- Make payments as scheduled
+
+Service Provider Responsibilities:
+- Deliver services with professional care
+- Meet agreed deadlines
+- Maintain quality standards
 
 5. Ownership & Usage Rights
-Define who owns final deliverables and how each party may use them (e.g., marketing, portfolio use).
+Final Deliverables: [Who owns the final work]
+Client Usage: [How client can use the work]
+Provider Usage: [Portfolio/marketing rights for provider]
 
 6. Confidentiality
-Neither party will share private or sensitive information from this agreement without written consent.
+Confidential Information: [What is considered confidential]
+Obligations: Neither party will share private or sensitive information without written consent
+Exceptions: [Any exceptions to confidentiality]
 
 7. Term & Termination
 Contract Duration: [Start and End date]
-Either party may terminate with written notice.
-Payments due up to termination remain payable.
+Termination Notice: Either party may terminate with written notice
+Outstanding Payments: Payments due up to termination remain payable
 
 8. Liability & Warranty
-Work will be completed with reasonable skill and care.
-Liability limited to the total contract amount.
+Quality Standards: Work will be completed with reasonable skill and care
+Liability Limit: Limited to the total contract amount
+Warranties: [Specific warranties provided]
 
 9. Dispute Resolution
-Both parties will first try to resolve issues through discussion.
-Governing law: [Province/State, Country]
+First Step: Both parties will first try to resolve issues through discussion
+Governing Law: [Province/State, Country]
+Jurisdiction: [Where disputes will be resolved]
 
 10. Signatures
 Service Provider: ___________________ Date: _______
@@ -85,13 +107,14 @@ INSTRUCTIONS FOR MAPPING:
 - Place each piece of information in its most logical section
 - Add professional context around raw information
 - If the speaker says "I want a video contract for $5000", map "$5000" to section 3 (Payment Terms) with proper context
-- If services are mentioned, detail them in section 2 (Scope of Work)
+- If services are mentioned, detail them in section 2 (Scope of Work) with bullet points
 - Use reasonable defaults for standard clauses if not mentioned
 - Keep all sections even if some remain with placeholders
 - DO NOT create sub-sections with decimal numbering (avoid 1.1, 2.1, 8.1, etc.)
-- Write each section as clean, simple prose without nested structures
-- If multiple points are needed within a section, use simple bullet points or flowing sentences
-- Keep the contract clean and readable, not over-structured
+- Always use "Label: Value" format for single items
+- Always use bullet points with dashes (-) for lists
+- Break information into clear, labeled lines - never write paragraph blobs
+- Keep the contract clean, readable, and highly structured
 
 ${customInstructions ? `\n\nADDITIONAL CUSTOM REQUIREMENTS:\n${customInstructions}` : ''}`;
 
