@@ -6,7 +6,6 @@ import { Sparkles, Download, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { jsPDF } from "jspdf";
-import html2canvas from "html2canvas";
 
 interface ContractGeneratorProps {
   transcription: string;
@@ -54,7 +53,7 @@ export const ContractGenerator = ({ transcription }: ContractGeneratorProps) => 
     }
   };
 
-  const downloadAsPDF = () => {
+  const downloadContract = () => {
     const doc = new jsPDF();
     const pageWidth = doc.internal.pageSize.getWidth();
     const pageHeight = doc.internal.pageSize.getHeight();
@@ -88,37 +87,9 @@ export const ContractGenerator = ({ transcription }: ContractGeneratorProps) => 
     doc.save(`contract-${Date.now()}.pdf`);
     
     toast({
-      title: "PDF Downloaded",
+      title: "Downloaded",
       description: "Contract has been saved as PDF",
     });
-  };
-
-  const downloadAsImage = async () => {
-    const element = document.getElementById('contract-content');
-    if (!element) return;
-    
-    try {
-      const canvas = await html2canvas(element, {
-        backgroundColor: '#ffffff',
-        scale: 2,
-      });
-      
-      const link = document.createElement('a');
-      link.download = `contract-${Date.now()}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-      
-      toast({
-        title: "Image Downloaded",
-        description: "Contract has been saved as PNG",
-      });
-    } catch (error) {
-      toast({
-        title: "Error",
-        description: "Failed to generate image",
-        variant: "destructive",
-      });
-    }
   };
 
   return (
@@ -149,24 +120,14 @@ export const ContractGenerator = ({ transcription }: ContractGeneratorProps) => 
           </Button>
           
           {contract && (
-            <>
-              <Button
-                onClick={downloadAsPDF}
-                variant="outline"
-                className="border-border"
-              >
-                <Download className="h-4 w-4 mr-2" />
-                PDF
-              </Button>
-              <Button
-                onClick={downloadAsImage}
-                variant="outline"
-                className="border-border"
-              >
-                <Download className="h-4 w-4 mr-2" />
-                Image
-              </Button>
-            </>
+            <Button
+              onClick={downloadContract}
+              variant="outline"
+              className="border-border"
+            >
+              <Download className="h-4 w-4 mr-2" />
+              Download PDF
+            </Button>
           )}
         </div>
       </div>
