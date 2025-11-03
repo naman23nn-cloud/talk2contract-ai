@@ -5,6 +5,7 @@ import { ContractGenerator } from "@/components/ContractGenerator";
 
 const Index = () => {
   const [transcription, setTranscription] = useState("");
+  const [customInstructions, setCustomInstructions] = useState("");
 
   return (
     <div className="min-h-screen bg-background">
@@ -18,6 +19,19 @@ const Index = () => {
           </p>
         </header>
 
+        <div className="mb-6">
+          <label htmlFor="custom-instructions" className="block text-sm font-medium mb-2">
+            Custom Instructions (Optional)
+          </label>
+          <textarea
+            id="custom-instructions"
+            className="w-full min-h-[80px] rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            placeholder="e.g., Include confidentiality clauses, specify jurisdiction as California, add 30-day payment terms..."
+            value={customInstructions}
+            onChange={(e) => setCustomInstructions(e.target.value)}
+          />
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-1">
             <VoiceRecorder onTranscription={setTranscription} />
@@ -28,7 +42,10 @@ const Index = () => {
           </div>
           
           <div className="lg:col-span-1">
-            <ContractGenerator transcription={transcription} />
+            <ContractGenerator 
+              transcription={transcription} 
+              customInstructions={customInstructions}
+            />
           </div>
         </div>
       </div>

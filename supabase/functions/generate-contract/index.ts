@@ -12,7 +12,7 @@ serve(async (req) => {
   }
 
   try {
-    const { transcription } = await req.json();
+    const { transcription, customInstructions } = await req.json();
 
     if (!transcription) {
       throw new Error('No transcription provided');
@@ -31,7 +31,9 @@ Instructions:
 - Use formal legal language and proper formatting
 - Fill in reasonable defaults where information is missing
 - Make it ready to be reviewed by legal counsel
-- Format the contract with clear sections and numbering`;
+- Format the contract with clear sections and numbering
+
+${customInstructions ? `IMPORTANT CUSTOM INSTRUCTIONS: ${customInstructions}` : ''}`;
 
     const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
       method: 'POST',

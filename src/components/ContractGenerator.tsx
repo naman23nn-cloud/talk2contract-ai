@@ -9,9 +9,10 @@ import { jsPDF } from "jspdf";
 
 interface ContractGeneratorProps {
   transcription: string;
+  customInstructions?: string;
 }
 
-export const ContractGenerator = ({ transcription }: ContractGeneratorProps) => {
+export const ContractGenerator = ({ transcription, customInstructions }: ContractGeneratorProps) => {
   const [contract, setContract] = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
   const { toast } = useToast();
@@ -30,7 +31,10 @@ export const ContractGenerator = ({ transcription }: ContractGeneratorProps) => 
     
     try {
       const { data, error } = await supabase.functions.invoke('generate-contract', {
-        body: { transcription }
+        body: { 
+          transcription,
+          customInstructions: customInstructions || ""
+        }
       });
 
       if (error) throw error;
