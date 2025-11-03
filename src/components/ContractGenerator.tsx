@@ -17,6 +17,36 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
   const [isGenerating, setIsGenerating] = useState(false);
   const { toast } = useToast();
 
+  const renderStyledContract = (text: string) => {
+    const lines = text.split('\n');
+    return lines.map((line, index) => {
+      // Main headings: lines starting with numbers like "1.", "2.", etc.
+      if (/^\d+\.\s+/.test(line)) {
+        return (
+          <p key={index} className="font-bold text-[17px] mt-4 mb-2">
+            {line}
+          </p>
+        );
+      }
+      // Subheadings: lines with colons like "Parties:", "Effective Date:", etc.
+      if (line.includes(':') && !line.startsWith(' ')) {
+        return (
+          <p key={index} className="font-bold mt-2 mb-1">
+            {line}
+          </p>
+        );
+      }
+      // Regular lines
+      return line.trim() ? (
+        <p key={index} className="mb-1">
+          {line}
+        </p>
+      ) : (
+        <br key={index} />
+      );
+    });
+  };
+
   const generateContract = async () => {
     if (!transcription.trim()) {
       toast({
@@ -252,15 +282,15 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
       
       <ScrollArea className="h-[400px] w-full rounded-md border border-border p-4">
         {contract ? (
-          <div id="contract-content" className="bg-white p-12 shadow-sm">
+          <div id="contract-content" className="bg-white p-12 shadow-sm font-helvetica">
             <div className="border-b-2 border-gray-800 pb-3 mb-6">
               <h3 className="text-2xl font-bold text-center text-gray-900 tracking-wide">CONTRACT AGREEMENT</h3>
             </div>
             <p className="text-xs text-center text-gray-600 mb-8 font-medium">
               Generated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
             </p>
-            <div className="text-gray-900 whitespace-pre-wrap leading-relaxed text-sm font-serif max-w-4xl mx-auto">
-              {contract}
+            <div className="text-gray-900 leading-relaxed text-sm max-w-4xl mx-auto">
+              {renderStyledContract(contract)}
             </div>
             <div className="border-t border-gray-300 mt-8 pt-4">
               <p className="text-xs text-center text-gray-500">This document was automatically generated</p>
