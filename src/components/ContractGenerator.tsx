@@ -5,6 +5,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Sparkles, Download, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import { jsPDF } from "jspdf";
 
 interface ContractGeneratorProps {
   transcription: string;
@@ -53,17 +54,30 @@ export const ContractGenerator = ({ transcription }: ContractGeneratorProps) => 
   };
 
   const downloadContract = () => {
-    const element = document.createElement("a");
-    const file = new Blob([contract], { type: 'text/plain' });
-    element.href = URL.createObjectURL(file);
-    element.download = `contract-${Date.now()}.txt`;
-    document.body.appendChild(element);
-    element.click();
-    document.body.removeChild(element);
+    const doc = new jsPDF();
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const pageHeight = doc.internal.pageSize.getHeight();
+    const margin = 20;
+    const maxWidth = pageWidth - 2 * margin;
+    
+    // Split contract text into lines that fit the page width
+    const lines = doc.splitTextToSize(contract, maxWidth);
+    
+    let y = margin;
+    lines.forEach((line: string) => {
+      if (y + 10 > pageHeight - margin) {
+        doc.addPage();
+        y = margin;
+      }
+      doc.text(line, margin, y);
+      y += 7;
+    });
+    
+    doc.save(`contract-${Date.now()}.pdf`);
     
     toast({
       title: "Downloaded",
-      description: "Contract has been saved to your device",
+      description: "Contract has been saved as PDF",
     });
   };
 
