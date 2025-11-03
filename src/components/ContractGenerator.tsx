@@ -24,7 +24,7 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
       if (/^\d+\.\s+/.test(line)) {
         return (
           <div key={index} className="bg-gray-200 px-3 py-2 mt-6 mb-3 rounded">
-            <p className="text-[18px] text-gray-900 uppercase">
+            <p className="font-bold text-[18px] text-gray-900 uppercase">
               {line}
             </p>
           </div>
@@ -40,7 +40,7 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
       }
       // Regular lines
       return line.trim() ? (
-        <p key={index} className="mb-1">
+        <p key={index} className="italic mb-1">
           {line}
         </p>
       ) : (
