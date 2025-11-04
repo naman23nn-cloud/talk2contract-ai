@@ -230,10 +230,12 @@ How to map the transcription to the contract:
    - Use lettered sub-clauses (a, b, c) for multiple related items
    - Use formal but clear language
 
-5. HANDLE MISSING INFO:
-   - Use [Placeholder] for truly critical missing information
-   - Use reasonable professional defaults for standard terms
-   - Keep all 10 sections even if some are minimal
+5. FILL IN ALL BLANKS:
+   - DO NOT use [Placeholder] format
+   - Generate reasonable, professional values for any missing information
+   - Use industry-standard defaults where appropriate
+   - Make intelligent assumptions based on context
+   - Keep all 10 sections fully populated with complete information
 
 6. REMEMBER: All content comes from the transcription, NOT from the example contract above.
 
