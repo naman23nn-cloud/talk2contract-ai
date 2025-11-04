@@ -239,6 +239,124 @@ How to map the transcription to the contract:
 
 6. REMEMBER: All content comes from the transcription, NOT from the example contract above.
 
+═══════════════════════════════════════════════════════════════════════
+PART D: CRITICAL CONTRACT PROVISIONS - AUTO-DETECT & FIX
+═══════════════════════════════════════════════════════════════════════
+
+When generating contracts, automatically scan for these common legal gaps and ADD CLARIFYING LANGUAGE to prevent disputes:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. PAYMENT STRUCTURE AMBIGUITIES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+IF the transcription mentions:
+- Variable/performance-based fees (bonuses, ROAS-based, commission, etc.)
+- Multiple fee components (base + bonus, retainer + commission, etc.)
+
+THEN add these clarifications in Section 3 (Payment Terms):
+
+a) CALCULATION METHOD:
+   "Total monthly fee calculated as: [base amount] + [variable component] = [total]
+    The [total] REPLACES the [base], not added to it."
+   
+b) PERFORMANCE METRICS:
+   Define exactly how metrics are measured:
+   - What counts as revenue/results
+   - What tracking system is the source of truth (Shopify, Stripe, Google Analytics, etc.)
+   - Time period for measurement
+   - Attribution window (7-day, 30-day, etc.)
+   
+c) PAYMENT CAPS:
+   "Maximum monthly fee shall not exceed $[amount] regardless of performance achieved"
+   
+d) DISPUTE RESOLUTION:
+   "If parties disagree on [metric] calculation, [Client's analytics platform] 
+    shall be the authoritative source of truth"
+
+EXAMPLE APPLICATION:
+If transcription says "10k base plus 20k bonus for hitting 2x ROAS on 12k ad spend":
+- Clarify: "$30,000 total replaces $10,000 base, not cumulative"
+- Define: "ROAS = Revenue ÷ $12,000 ad spend, measured via Shopify, 7-day attribution"
+- Cap: "Max fee $30,000/month"
+- Dispute: "Shopify dashboard = source of truth"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2. AD SPEND / FUND MANAGEMENT ACCOUNTABILITY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+IF the transcription mentions:
+- Marketing/ad spend managed by provider
+- Client providing budget/funds for ads
+- Any third-party platform spending (Facebook, Google Ads, etc.)
+
+THEN add these protections in Section 3 (Payment Terms) & Section 4 (Responsibilities):
+
+a) ACCOUNT OWNERSHIP:
+   "Client maintains ownership and billing control of [Platform] Ad Account.
+    Service Provider operates as authorized administrator only.
+    Client's payment method charges [Platform] directly."
+   
+b) TRANSPARENCY REQUIREMENTS:
+   "Service Provider must:
+    - Grant Client 'view-only' access to [Platform] Ads Manager
+    - Deliver weekly spend reports showing actual platform charges
+    - Provide screenshot/export proof of spending upon request"
+   
+c) UNSPENT BUDGET HANDLING:
+   "If monthly ad spend falls below $[minimum threshold], Service Provider must:
+    - Provide written explanation within 3 business days
+    - Unspent budget does not roll over unless parties agree in writing
+    - Client may adjust future budget allocations accordingly"
+
+EXAMPLE APPLICATION:
+If transcription says "client provides 12k monthly for Facebook ads":
+- Add: "Client owns Facebook Ad Account, provider is admin"
+- Add: "Provider grants client view-only access + weekly spend reports"
+- Add: "If spend < $11,000, provider explains why; no rollover unless agreed"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+3. PERFORMANCE-BASED TERMINATION RIGHTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+IF the transcription mentions:
+- Performance goals/targets
+- Long contract duration (3+ months)
+- Early termination penalties
+
+THEN add these protections in Section 7 (Term & Termination):
+
+a) PERFORMANCE EXIT CLAUSE:
+   "If [key metric] falls below [threshold] for any two (2) consecutive months
+    during the contract term, Client may terminate immediately with [X] days
+    written notice and no early termination penalty."
+   
+b) REASONABLE TERMINATION PENALTIES:
+   Modify any harsh penalties:
+   "Early termination fee = 50% of remaining monthly service fees, 
+    capped at $[reasonable maximum] total."
+   
+c) MUTUAL TERMINATION OPTION:
+   "Either party may terminate for convenience with [30-60] days written notice.
+    If Client terminates without cause, early termination fee applies.
+    If Provider terminates, no penalty to Client."
+
+EXAMPLE APPLICATION:
+If transcription says "6 month commitment, must pay all remaining fees if cancel early":
+- Add: "If ROAS < 1.0x for 2 consecutive months, client may exit penalty-free"
+- Modify: "Early termination = 50% of remaining fees, max $20,000 cap"
+- Add: "Either party may exit with 30 days notice"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+IMPLEMENTATION RULES:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. AUTO-DETECT: Scan transcription for trigger phrases (bonus, ad spend, ROAS, etc.)
+2. ADD PROACTIVELY: Insert relevant clauses even if client didn't explicitly request them
+3. MAINTAIN STRUCTURE: Keep all additions within the 10-section format
+4. USE SUB-CLAUSES: Format as lettered items (a, b, c) under appropriate sections
+5. BE SPECIFIC: Use actual numbers/platforms from transcription, not generic placeholders
+6. EXPLAIN WHY: Include brief rationale like "(to prevent disputes about...)"
+
 ${customInstructions ? `\n\nADDITIONAL CUSTOM REQUIREMENTS:\n${customInstructions}` : ''}`;
 
     const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
