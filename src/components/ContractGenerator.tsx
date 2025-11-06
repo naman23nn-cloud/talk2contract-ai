@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Sparkles, Download, Loader2 } from "lucide-react";
+import { Textarea } from "@/components/ui/textarea";
+import { Sparkles, Download, Loader2, Trash2, Edit2, Check } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { jsPDF } from "jspdf";
@@ -12,10 +13,80 @@ interface ContractGeneratorProps {
   customInstructions?: string;
 }
 
+interface ContractSection {
+  id: string;
+  title: string;
+  content: string;
+  isEditing: boolean;
+}
+
 export const ContractGenerator = ({ transcription, customInstructions }: ContractGeneratorProps) => {
   const [contract, setContract] = useState("");
+  const [sections, setSections] = useState<ContractSection[]>([]);
   const [isGenerating, setIsGenerating] = useState(false);
   const { toast } = useToast();
+
+  // Parse contract into sections whenever it changes
+  useEffect(() => {
+    if (contract) {
+      const parsedSections = parseContractIntoSections(contract);
+      setSections(parsedSections);
+    }
+  }, [contract]);
+
+  const parseContractIntoSections = (text: string): ContractSection[] => {
+    const lines = text.split('\n');
+    const sections: ContractSection[] = [];
+    let currentSection: { title: string; content: string[] } | null = null;
+
+    lines.forEach((line) => {
+      // Check if line is a main heading (starts with number like "1.", "2.", etc.)
+      if (/^\d+\.\s+/.test(line)) {
+        // Save previous section if exists
+        if (currentSection) {
+          sections.push({
+            id: `section-${sections.length}`,
+            title: currentSection.title,
+            content: currentSection.content.join('\n'),
+            isEditing: false,
+          });
+        }
+        // Start new section
+        currentSection = { title: line, content: [] };
+      } else if (currentSection) {
+        // Add line to current section
+        currentSection.content.push(line);
+      }
+    });
+
+    // Save last section
+    if (currentSection) {
+      sections.push({
+        id: `section-${sections.length}`,
+        title: currentSection.title,
+        content: currentSection.content.join('\n'),
+        isEditing: false,
+      });
+    }
+
+    return sections;
+  };
+
+  const toggleEditSection = (id: string) => {
+    setSections(sections.map(s => 
+      s.id === id ? { ...s, isEditing: !s.isEditing } : s
+    ));
+  };
+
+  const updateSectionContent = (id: string, newContent: string) => {
+    setSections(sections.map(s => 
+      s.id === id ? { ...s, content: newContent } : s
+    ));
+  };
+
+  const deleteSection = (id: string) => {
+    setSections(sections.filter(s => s.id !== id));
+  };
 
   const renderStyledContract = (text: string) => {
     const lines = text.split('\n');
@@ -95,6 +166,11 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
   };
 
   const downloadContract = () => {
+    // Rebuild contract from current sections
+    const currentContract = sections
+      .map(s => `${s.title}\n${s.content}`)
+      .join('\n\n');
+    
     const doc = new jsPDF();
     const pageWidth = doc.internal.pageSize.getWidth();
     const pageHeight = doc.internal.pageSize.getHeight();
@@ -118,7 +194,7 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
     // Add contract content with professional spacing
     doc.setFontSize(11);
     doc.setFont(undefined, 'normal');
-    const lines = doc.splitTextToSize(contract, maxWidth);
+    const lines = doc.splitTextToSize(currentContract, maxWidth);
     
     let y = margin + 30;
     lines.forEach((line: string) => {
@@ -144,6 +220,11 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
   };
 
   const downloadAsImage = () => {
+    // Rebuild contract from current sections
+    const currentContract = sections
+      .map(s => `${s.title}\n${s.content}`)
+      .join('\n\n');
+    
     // Create a canvas to render the contract
     const content = document.getElementById('contract-content');
     if (!content) return;
@@ -185,7 +266,7 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
     ctx.fillStyle = '#1a1a1a';
     ctx.textAlign = 'left';
     
-    const lines = contract.split('\n');
+    const lines = currentContract.split('\n');
     let y = 180;
     const lineHeight = 24;
     const maxWidth = canvas.width - 200;
@@ -296,8 +377,49 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
             <p className="text-xs text-center text-gray-600 mb-8 font-medium">
               Generated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
             </p>
-            <div className="text-gray-900 leading-relaxed text-sm max-w-4xl mx-auto">
-              {renderStyledContract(contract)}
+            <div className="text-gray-900 leading-relaxed text-sm max-w-4xl mx-auto space-y-4">
+              {sections.map((section) => (
+                <div key={section.id} className="relative group">
+                  <div className="bg-gray-200 px-3 py-2 rounded flex items-center justify-between">
+                    <p className="font-bold text-[18px] text-gray-900 uppercase flex-1">
+                      {section.title}
+                    </p>
+                    <div className="flex gap-2">
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => toggleEditSection(section.id)}
+                        className="h-8 w-8 p-0"
+                      >
+                        {section.isEditing ? (
+                          <Check className="h-4 w-4" />
+                        ) : (
+                          <Edit2 className="h-4 w-4" />
+                        )}
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => deleteSection(section.id)}
+                        className="h-8 w-8 p-0 hover:text-red-600"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+                  {section.isEditing ? (
+                    <Textarea
+                      value={section.content}
+                      onChange={(e) => updateSectionContent(section.id, e.target.value)}
+                      className="mt-2 min-h-[150px] font-normal text-sm"
+                    />
+                  ) : (
+                    <div className="mt-2 px-3">
+                      {renderStyledContract(section.content)}
+                    </div>
+                  )}
+                </div>
+              ))}
             </div>
             <div className="border-t border-gray-300 mt-8 pt-4">
               <p className="text-xs text-center text-gray-500">This document was automatically generated</p>
