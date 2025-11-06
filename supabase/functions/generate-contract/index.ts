@@ -250,6 +250,12 @@ How to map the transcription to the contract:
 
 7. REMEMBER: All content comes from the transcription, NOT from the example contract above.
 
+8. DO NOT ADD CLAUSES NOT MENTIONED:
+   - NEVER add late payment terms, penalties, or fees unless explicitly stated in transcription
+   - NEVER add clauses about topics not discussed in the transcription
+   - Only include what was actually mentioned by the parties
+   - If a standard contract section has no relevant information from transcription, use brief placeholder like "To be determined" rather than inventing terms
+
 ═══════════════════════════════════════════════════════════════════════
 PART D: CRITICAL CONTRACT PROVISIONS - AUTO-DETECT & FIX
 ═══════════════════════════════════════════════════════════════════════
@@ -367,6 +373,7 @@ IMPLEMENTATION RULES:
 4. USE SUB-CLAUSES: Format as lettered items (a, b, c) under appropriate sections
 5. BE SPECIFIC: Use actual numbers/platforms from transcription, not generic placeholders
 6. EXPLAIN WHY: Include brief rationale like "(to prevent disputes about...)"
+7. CRITICAL: DO NOT add late payment penalties, interest charges, or payment-related fees unless explicitly mentioned in the transcription. Only add clarifications for payment terms that were actually discussed.
 
 ${customInstructions ? `\n\nADDITIONAL CUSTOM REQUIREMENTS:\n${customInstructions}` : ''}`;
 
