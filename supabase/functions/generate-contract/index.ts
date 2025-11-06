@@ -230,14 +230,26 @@ How to map the transcription to the contract:
    - Use lettered sub-clauses (a, b, c) for multiple related items
    - Use formal but clear language
 
-5. FILL IN ALL BLANKS:
+5. MAINTAIN CONCISENESS & CLARITY:
+   - Keep paragraphs to 2-3 sentences maximum
+   - Use bullet points (dashes) or lettered clauses (a, b, c) instead of long paragraphs when listing multiple related items
+   - Be direct and precise - avoid redundant legal jargon or filler words
+   - Each sentence should convey essential information only
+   - Break complex information into structured sub-clauses rather than dense paragraphs
+   - Example: Instead of "The Service Provider agrees that they will be responsible for delivering all marketing materials including social media posts, email campaigns, and website content, and they will ensure that all materials are delivered on time and meet the quality standards agreed upon by both parties..."
+   - Better: "Service Provider Responsibilities:
+     a) Deliver all marketing materials (social media posts, email campaigns, website content)
+     b) Meet agreed-upon quality standards
+     c) Adhere to all delivery deadlines"
+
+6. FILL IN ALL BLANKS:
    - DO NOT use [Placeholder] format
    - Generate reasonable, professional values for any missing information
    - Use industry-standard defaults where appropriate
    - Make intelligent assumptions based on context
    - Keep all 10 sections fully populated with complete information
 
-6. REMEMBER: All content comes from the transcription, NOT from the example contract above.
+7. REMEMBER: All content comes from the transcription, NOT from the example contract above.
 
 ═══════════════════════════════════════════════════════════════════════
 PART D: CRITICAL CONTRACT PROVISIONS - AUTO-DETECT & FIX
