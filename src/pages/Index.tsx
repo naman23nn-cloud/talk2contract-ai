@@ -38,7 +38,7 @@ const Index = () => {
           </div>
           
           <div className="lg:col-span-1">
-            <TranscriptionDisplay text={transcription} />
+            <TranscriptionDisplay text={transcription} onChange={setTranscription} />
           </div>
           
           <div className="lg:col-span-1">
