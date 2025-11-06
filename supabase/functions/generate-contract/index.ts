@@ -153,7 +153,6 @@ Deadline: [Value]
 Total Fee: [Value]
 Schedule: [Value]
 Method: [Value]
-Late Payments: [Value]
 
 4. RESPONSIBILITIES
 Client Responsibilities:

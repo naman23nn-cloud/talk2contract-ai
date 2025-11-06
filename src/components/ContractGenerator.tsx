@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Textarea } from "@/components/ui/textarea";
-import { Sparkles, Download, Loader2, Trash2, Edit2, Check } from "lucide-react";
+import { Sparkles, Download, Loader2, Trash2, Edit2, Check, Pencil } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { jsPDF } from "jspdf";
@@ -13,10 +13,16 @@ interface ContractGeneratorProps {
   customInstructions?: string;
 }
 
+interface ContractLine {
+  id: string;
+  content: string;
+  isEditing: boolean;
+}
+
 interface ContractSection {
   id: string;
   title: string;
-  content: string;
+  lines: ContractLine[];
   isEditing: boolean;
 }
 
@@ -34,39 +40,35 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
     }
   }, [contract]);
 
-  const parseContractIntoSections = (text: string): ContractSection[] => {
-    const lines = text.split('\n');
+  const parseContractIntoSections = (contractText: string): ContractSection[] => {
     const sections: ContractSection[] = [];
-    let currentSection: { title: string; content: string[] } | null = null;
+    const textLines = contractText.split('\n');
+    let currentSection: ContractSection | null = null;
 
-    lines.forEach((line) => {
-      // Check if line is a main heading (starts with number like "1.", "2.", etc.)
-      if (/^\d+\.\s+/.test(line)) {
-        // Save previous section if exists
+    textLines.forEach((line, index) => {
+      const sectionMatch = line.match(/^(\d+)\.\s+(.+)$/);
+      
+      if (sectionMatch) {
         if (currentSection) {
-          sections.push({
-            id: `section-${sections.length}`,
-            title: currentSection.title,
-            content: currentSection.content.join('\n'),
-            isEditing: false,
-          });
+          sections.push(currentSection);
         }
-        // Start new section
-        currentSection = { title: line, content: [] };
-      } else if (currentSection) {
-        // Add line to current section
-        currentSection.content.push(line);
+        currentSection = {
+          id: `section-${sectionMatch[1]}`,
+          title: line,
+          lines: [],
+          isEditing: false,
+        };
+      } else if (currentSection && line.trim()) {
+        currentSection.lines.push({
+          id: `${currentSection.id}-line-${index}`,
+          content: line,
+          isEditing: false,
+        });
       }
     });
 
-    // Save last section
     if (currentSection) {
-      sections.push({
-        id: `section-${sections.length}`,
-        title: currentSection.title,
-        content: currentSection.content.join('\n'),
-        isEditing: false,
-      });
+      sections.push(currentSection);
     }
 
     return sections;
@@ -78,9 +80,43 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
     ));
   };
 
-  const updateSectionContent = (id: string, newContent: string) => {
-    setSections(sections.map(s => 
-      s.id === id ? { ...s, content: newContent } : s
+  const updateSectionContent = (sectionId: string, newContent: string) => {
+    setSections(sections.map(section => 
+      section.id === sectionId 
+        ? { ...section, lines: newContent.split('\n').filter(l => l.trim()).map((line, idx) => ({
+            id: `${sectionId}-line-${idx}`,
+            content: line,
+            isEditing: false,
+          }))}
+        : section
+    ));
+  };
+
+  const updateLineContent = (sectionId: string, lineId: string, newContent: string) => {
+    setSections(sections.map(section => 
+      section.id === sectionId 
+        ? { ...section, lines: section.lines.map(line =>
+            line.id === lineId ? { ...line, content: newContent } : line
+          )}
+        : section
+    ));
+  };
+
+  const toggleEditLine = (sectionId: string, lineId: string) => {
+    setSections(sections.map(section =>
+      section.id === sectionId
+        ? { ...section, lines: section.lines.map(line =>
+            line.id === lineId ? { ...line, isEditing: !line.isEditing } : line
+          )}
+        : section
+    ));
+  };
+
+  const deleteLine = (sectionId: string, lineId: string) => {
+    setSections(sections.map(section =>
+      section.id === sectionId
+        ? { ...section, lines: section.lines.filter(line => line.id !== lineId) }
+        : section
     ));
   };
 
@@ -168,7 +204,7 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
   const downloadContract = () => {
     // Rebuild contract from current sections
     const currentContract = sections
-      .map(s => `${s.title}\n${s.content}`)
+      .map(s => `${s.title}\n${s.lines.map(l => l.content).join('\n')}`)
       .join('\n\n');
     
     const doc = new jsPDF();
@@ -222,7 +258,7 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
   const downloadAsImage = () => {
     // Rebuild contract from current sections
     const currentContract = sections
-      .map(s => `${s.title}\n${s.content}`)
+      .map(s => `${s.title}\n${s.lines.map(l => l.content).join('\n')}`)
       .join('\n\n');
     
     // Create a canvas to render the contract
@@ -409,13 +445,57 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
                   </div>
                   {section.isEditing ? (
                     <Textarea
-                      value={section.content}
+                      value={section.lines.map(l => l.content).join('\n')}
                       onChange={(e) => updateSectionContent(section.id, e.target.value)}
                       className="mt-2 min-h-[150px] font-normal text-sm"
                     />
                   ) : (
-                    <div className="mt-2 px-3">
-                      {renderStyledContract(section.content)}
+                    <div className="mt-2 px-3 space-y-1">
+                      {section.lines.map((line) => (
+                        <div key={line.id} className="group flex items-start gap-2 hover:bg-gray-100 p-1 rounded">
+                          {line.isEditing ? (
+                            <div className="flex-1 flex gap-2">
+                              <Textarea
+                                value={line.content}
+                                onChange={(e) => updateLineContent(section.id, line.id, e.target.value)}
+                                className="flex-1 min-h-[60px] text-sm"
+                              />
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                onClick={() => toggleEditLine(section.id, line.id)}
+                                className="h-8 w-8 p-0"
+                              >
+                                <Check className="h-3 w-3" />
+                              </Button>
+                            </div>
+                          ) : (
+                            <>
+                              <div className="flex-1 text-sm">
+                                {renderStyledContract(line.content)}
+                              </div>
+                              <div className="opacity-0 group-hover:opacity-100 flex gap-1 transition-opacity">
+                                <Button
+                                  size="sm"
+                                  variant="ghost"
+                                  onClick={() => toggleEditLine(section.id, line.id)}
+                                  className="h-6 w-6 p-0"
+                                >
+                                  <Edit2 className="h-3 w-3" />
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  variant="ghost"
+                                  onClick={() => deleteLine(section.id, line.id)}
+                                  className="h-6 w-6 p-0 hover:text-red-600"
+                                >
+                                  <Trash2 className="h-3 w-3" />
+                                </Button>
+                              </div>
+                            </>
+                          )}
+                        </div>
+                      ))}
                     </div>
                   )}
                 </div>
