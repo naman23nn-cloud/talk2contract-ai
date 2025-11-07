@@ -2,6 +2,7 @@ import { useState } from "react";
 import { VoiceRecorder } from "@/components/VoiceRecorder";
 import { TranscriptionDisplay } from "@/components/TranscriptionDisplay";
 import { ContractGenerator } from "@/components/ContractGenerator";
+import InvoiceGenerator from "@/components/InvoiceGenerator";
 
 const Index = () => {
   const [transcription, setTranscription] = useState("");
@@ -32,17 +33,26 @@ const Index = () => {
           />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-1">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          <div>
             <VoiceRecorder onTranscription={setTranscription} />
           </div>
           
-          <div className="lg:col-span-1">
+          <div>
             <TranscriptionDisplay text={transcription} onChange={setTranscription} />
           </div>
-          
-          <div className="lg:col-span-1">
+        </div>
+        
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div>
             <ContractGenerator 
+              transcription={transcription} 
+              customInstructions={customInstructions}
+            />
+          </div>
+          
+          <div>
+            <InvoiceGenerator 
               transcription={transcription} 
               customInstructions={customInstructions}
             />
