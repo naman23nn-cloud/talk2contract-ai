@@ -20,22 +20,23 @@ serve(async (req) => {
       throw new Error('LOVABLE_API_KEY is not configured');
     }
 
-    const prompt = `You are a STRICT extractor that creates hierarchical line items from packages. Use ONLY facts explicitly present in the inputs.
+    const prompt = `You are a STRICT extractor that creates line items from invoices. Use ONLY facts explicitly present in the inputs.
 
 CRITICAL STRUCTURE:
-1. If there's a main package/service, create it as a header line_item with the total package price
-2. Then break down each deliverable/service component as separate sub-line_items under that package
-3. Each deliverable mentioned (episodes, trailers, reels, consultations, etc.) becomes its own line_item
+1. If there's a main package/service with a total price, create it as a line_item
+2. ONLY create sub-line_items if the transcription EXPLICITLY breaks down the pricing for individual deliverables
+3. DO NOT infer or distribute pricing across deliverables unless explicitly stated
 
 Each line_item must have:
-- description: specific deliverable (e.g., "Episode Production", "Show Notes", "Social Media Content")
-- quantity: how many (e.g., 8 episodes, 4 consultations)
-- unit: what's being counted ("episodes", "hours", "posts", "sessions")
-- unit_price: price per unit (infer reasonable breakdown from total if not stated)
-- line_total: total for this specific deliverable
-- is_header: true for main package, false/null for sub-items
+- description: specific deliverable or package name
+- quantity: how many (default to 1 if not specified)
+- unit: what's being counted ("package", "episodes", "hours", "posts", "sessions")
+- unit_price: price per unit (ONLY if explicitly stated)
+- line_total: total for this line item
+- is_header: true for main package (if sub-items exist), false/null otherwise
 
-Break down the total package cost across the deliverables. If specific prices aren't mentioned, distribute the total logically.
+CRITICAL: Only break down costs if the transcription explicitly mentions individual prices for deliverables.
+If only a total package price is mentioned, create a single line_item for the entire package.
 Amounts must be numbers only (no currency symbols, no commas).
 
 TRANSCRIPTION:
