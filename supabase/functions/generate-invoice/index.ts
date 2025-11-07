@@ -22,10 +22,17 @@ serve(async (req) => {
 
     const prompt = `You are a STRICT extractor that creates line items from invoices. Use ONLY facts explicitly present in the inputs.
 
+CRITICAL BILLING CONTEXT:
+- Understand WHEN the pricing applies (immediate/today vs. future/ongoing)
+- ONLY include pricing that applies to the CURRENT billing period
+- If pricing is discussed for future work, ongoing retainers, or later phases, DO NOT include it in this invoice
+- Look for temporal indicators: "now", "today", "this month", "upfront", "deposit" vs. "monthly", "ongoing", "per month", "future"
+
 CRITICAL STRUCTURE:
-1. If there's a main package/service with a total price, create it as a line_item
+1. If there's a main package/service with a total price that applies NOW, create it as a line_item
 2. ONLY create sub-line_items if the transcription EXPLICITLY breaks down the pricing for individual deliverables
 3. DO NOT infer or distribute pricing across deliverables unless explicitly stated
+4. DO NOT include recurring/monthly fees unless this invoice represents that billing period
 
 Each line_item must have:
 - description: specific deliverable or package name
