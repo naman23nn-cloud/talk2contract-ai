@@ -101,9 +101,26 @@ Generate a properly structured invoice in JSON format with the following structu
     const data = await response.json();
     const invoiceData = data.choices[0].message.content;
 
+    // Parse the invoice JSON and set current date
+    let parsedInvoice;
+    try {
+      const jsonMatch = invoiceData.match(/```json\n([\s\S]*?)\n```/) || 
+                       invoiceData.match(/\{[\s\S]*\}/);
+      const jsonStr = jsonMatch ? (jsonMatch[1] || jsonMatch[0]) : invoiceData;
+      parsedInvoice = JSON.parse(jsonStr);
+      
+      // Always use current date
+      const currentDate = new Date().toISOString().split('T')[0];
+      parsedInvoice.date = currentDate;
+      
+    } catch (parseError) {
+      console.error('Failed to parse invoice JSON:', parseError);
+      parsedInvoice = invoiceData; // Fall back to raw data
+    }
+
     console.log('Invoice generated successfully');
 
-    return new Response(JSON.stringify({ invoice: invoiceData }), {
+    return new Response(JSON.stringify({ invoice: JSON.stringify(parsedInvoice) }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   } catch (error) {
