@@ -4,6 +4,8 @@ import { TranscriptionDisplay } from "@/components/TranscriptionDisplay";
 import { ContractGenerator } from "@/components/ContractGenerator";
 import InvoiceGenerator from "@/components/InvoiceGenerator";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Sparkles, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -92,25 +94,32 @@ const Index = () => {
           </div>
         </div>
         
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div>
-            <ContractGenerator 
-              ref={contractRef}
-              transcription={transcription} 
-              customInstructions={customInstructions}
-              hideGenerateButton
-            />
-          </div>
-          
-          <div>
-            <InvoiceGenerator 
-              ref={invoiceRef}
-              transcription={transcription} 
-              customInstructions={customInstructions}
-              hideGenerateButton
-            />
-          </div>
-        </div>
+        <Card className="p-6">
+          <Tabs defaultValue="contract" className="w-full">
+            <TabsList className="grid w-full grid-cols-2 mb-6">
+              <TabsTrigger value="contract">Contract</TabsTrigger>
+              <TabsTrigger value="invoice">Invoice</TabsTrigger>
+            </TabsList>
+            
+            <TabsContent value="contract">
+              <ContractGenerator 
+                ref={contractRef}
+                transcription={transcription} 
+                customInstructions={customInstructions}
+                hideGenerateButton
+              />
+            </TabsContent>
+            
+            <TabsContent value="invoice">
+              <InvoiceGenerator 
+                ref={invoiceRef}
+                transcription={transcription} 
+                customInstructions={customInstructions}
+                hideGenerateButton
+              />
+            </TabsContent>
+          </Tabs>
+        </Card>
       </div>
     </div>
   );
