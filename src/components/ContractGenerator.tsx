@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, forwardRef, useImperativeHandle } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -11,6 +11,7 @@ import { jsPDF } from "jspdf";
 interface ContractGeneratorProps {
   transcription: string;
   customInstructions?: string;
+  hideGenerateButton?: boolean;
 }
 
 interface ContractLine {
@@ -26,11 +27,15 @@ interface ContractSection {
   isEditing: boolean;
 }
 
-export const ContractGenerator = ({ transcription, customInstructions }: ContractGeneratorProps) => {
+export const ContractGenerator = forwardRef(({ transcription, customInstructions, hideGenerateButton }: ContractGeneratorProps, ref) => {
   const [contract, setContract] = useState("");
   const [sections, setSections] = useState<ContractSection[]>([]);
   const [isGenerating, setIsGenerating] = useState(false);
   const { toast } = useToast();
+
+  useImperativeHandle(ref, () => ({
+    generate: generateContract
+  }));
 
   // Parse contract into sections whenever it changes
   useEffect(() => {
@@ -363,23 +368,25 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
         </div>
         
         <div className="flex gap-2">
-          <Button
-            onClick={generateContract}
-            disabled={isGenerating || !transcription}
-            className="bg-primary hover:bg-primary/90"
-          >
-            {isGenerating ? (
-              <>
-                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                Generating...
-              </>
-            ) : (
-              <>
-                <Sparkles className="h-4 w-4 mr-2" />
-                Generate
-              </>
-            )}
-          </Button>
+          {!hideGenerateButton && (
+            <Button
+              onClick={generateContract}
+              disabled={isGenerating || !transcription}
+              className="bg-primary hover:bg-primary/90"
+            >
+              {isGenerating ? (
+                <>
+                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                  Generating...
+                </>
+              ) : (
+                <>
+                  <Sparkles className="h-4 w-4 mr-2" />
+                  Generate
+                </>
+              )}
+            </Button>
+          )}
           
           {contract && (
             <>
@@ -513,4 +520,6 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
       </ScrollArea>
     </Card>
   );
-};
+});
+
+ContractGenerator.displayName = 'ContractGenerator';

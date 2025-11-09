@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, forwardRef, useImperativeHandle } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Loader2, FileText, Download, Pencil, Check, Trash2 } from "lucide-react";
@@ -10,6 +10,7 @@ import jsPDF from "jspdf";
 interface InvoiceGeneratorProps {
   transcription: string;
   customInstructions?: string;
+  hideGenerateButton?: boolean;
 }
 
 interface LineItem {
@@ -31,10 +32,14 @@ interface InvoiceData {
   total: number;
 }
 
-const InvoiceGenerator = ({ transcription, customInstructions }: InvoiceGeneratorProps) => {
+const InvoiceGenerator = forwardRef(({ transcription, customInstructions, hideGenerateButton }: InvoiceGeneratorProps, ref) => {
   const [invoice, setInvoice] = useState<InvoiceData | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const { toast } = useToast();
+
+  useImperativeHandle(ref, () => ({
+    generate: generateInvoice
+  }));
 
   const generateInvoice = async () => {
     if (!transcription.trim()) {
@@ -209,20 +214,22 @@ const InvoiceGenerator = ({ transcription, customInstructions }: InvoiceGenerato
               PDF
             </Button>
           )}
-          <Button
-            onClick={generateInvoice}
-            disabled={isGenerating || !transcription}
-            size="sm"
-          >
-            {isGenerating ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Generating...
-              </>
-            ) : (
-              'Generate Invoice'
-            )}
-          </Button>
+          {!hideGenerateButton && (
+            <Button
+              onClick={generateInvoice}
+              disabled={isGenerating || !transcription}
+              size="sm"
+            >
+              {isGenerating ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Generating...
+                </>
+              ) : (
+                'Generate Invoice'
+              )}
+            </Button>
+          )}
         </div>
       </div>
 
@@ -354,6 +361,8 @@ const InvoiceGenerator = ({ transcription, customInstructions }: InvoiceGenerato
       </ScrollArea>
     </Card>
   );
-};
+});
+
+InvoiceGenerator.displayName = 'InvoiceGenerator';
 
 export default InvoiceGenerator;
