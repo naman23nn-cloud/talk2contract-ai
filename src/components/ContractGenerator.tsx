@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Textarea } from "@/components/ui/textarea";
-import { Sparkles, Download, Loader2, Trash2, Edit2, Check, Pencil } from "lucide-react";
+import { Sparkles, Download, Loader2, Trash2, Edit2, Check } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { jsPDF } from "jspdf";
@@ -26,13 +26,12 @@ interface ContractSection {
   isEditing: boolean;
 }
 
-export const ContractGenerator = ({ transcription, customInstructions }: ContractGeneratorProps) => {
+const ContractGenerator = ({ transcription, customInstructions }: ContractGeneratorProps) => {
   const [contract, setContract] = useState("");
   const [sections, setSections] = useState<ContractSection[]>([]);
   const [isGenerating, setIsGenerating] = useState(false);
   const { toast } = useToast();
 
-  // Parse contract into sections whenever it changes
   useEffect(() => {
     if (contract) {
       const parsedSections = parseContractIntoSections(contract);
@@ -127,7 +126,6 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
   const renderStyledContract = (text: string) => {
     const lines = text.split('\n');
     return lines.map((line, index) => {
-      // Main headings: lines starting with numbers like "1.", "2.", etc.
       if (/^\d+\.\s+/.test(line)) {
         return (
           <div key={index} className="bg-gray-200 px-3 py-2 mt-6 mb-3 rounded">
@@ -137,7 +135,6 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
           </div>
         );
       }
-      // Subheadings: lines with colons like "Parties:", "Effective Date:", etc.
       if (line.includes(':') && !line.startsWith(' ')) {
         const colonIndex = line.indexOf(':');
         const label = line.substring(0, colonIndex + 1);
@@ -150,7 +147,6 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
           </p>
         );
       }
-      // Regular lines
       return line.trim() ? (
         <p key={index} className="italic mb-1">
           {line}
@@ -202,7 +198,6 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
   };
 
   const downloadContract = () => {
-    // Rebuild contract from current sections
     const currentContract = sections
       .map(s => `${s.title}\n${s.lines.map(l => l.content).join('\n')}`)
       .join('\n\n');
@@ -213,21 +208,17 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
     const margin = 20;
     const maxWidth = pageWidth - 2 * margin;
     
-    // Add professional header with line
     doc.setFontSize(18);
     doc.setFont(undefined, 'bold');
     doc.text('CONTRACT AGREEMENT', pageWidth / 2, margin + 5, { align: 'center' });
     
-    // Add horizontal line under title
     doc.setLineWidth(0.5);
     doc.line(margin, margin + 10, pageWidth - margin, margin + 10);
     
-    // Add date
     doc.setFontSize(9);
     doc.setFont(undefined, 'normal');
     doc.text(`Generated: ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}`, pageWidth / 2, margin + 17, { align: 'center' });
     
-    // Add contract content with professional spacing
     doc.setFontSize(11);
     doc.setFont(undefined, 'normal');
     const lines = doc.splitTextToSize(currentContract, maxWidth);
@@ -242,7 +233,6 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
       y += 6;
     });
     
-    // Add footer line on last page
     const finalY = Math.min(y + 10, pageHeight - margin - 5);
     doc.setLineWidth(0.3);
     doc.line(margin, finalY, pageWidth - margin, finalY);
@@ -256,12 +246,10 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
   };
 
   const downloadAsImage = () => {
-    // Rebuild contract from current sections
     const currentContract = sections
       .map(s => `${s.title}\n${s.lines.map(l => l.content).join('\n')}`)
       .join('\n\n');
     
-    // Create a canvas to render the contract
     const content = document.getElementById('contract-content');
     if (!content) return;
     
@@ -269,21 +257,17 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     
-    // Set canvas size for high quality
     canvas.width = 1200;
     canvas.height = Math.max(1600, content.scrollHeight * 2);
     
-    // White background
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     
-    // Professional title
     ctx.fillStyle = '#1a1a1a';
     ctx.font = 'bold 32px serif';
     ctx.textAlign = 'center';
     ctx.fillText('CONTRACT AGREEMENT', canvas.width / 2, 80);
     
-    // Title underline
     ctx.strokeStyle = '#1a1a1a';
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -291,13 +275,11 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
     ctx.lineTo(canvas.width - 100, 100);
     ctx.stroke();
     
-    // Date
     ctx.font = '14px sans-serif';
     ctx.fillStyle = '#666';
     const dateText = `Generated: ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}`;
     ctx.fillText(dateText, canvas.width / 2, 130);
     
-    // Contract content
     ctx.font = '16px serif';
     ctx.fillStyle = '#1a1a1a';
     ctx.textAlign = 'left';
@@ -328,7 +310,6 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
       y += lineHeight;
     });
     
-    // Footer line
     ctx.strokeStyle = '#ccc';
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -336,13 +317,11 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
     ctx.lineTo(canvas.width - 100, y + 20);
     ctx.stroke();
     
-    // Footer text
     ctx.font = '12px sans-serif';
     ctx.fillStyle = '#999';
     ctx.textAlign = 'center';
     ctx.fillText('This document was automatically generated', canvas.width / 2, y + 45);
     
-    // Download
     const link = document.createElement('a');
     link.download = `contract-${Date.now()}.png`;
     link.href = canvas.toDataURL('image/png');
@@ -515,4 +494,4 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
   );
 };
 
-ContractGenerator.displayName = "ContractGenerator";
+export { ContractGenerator };

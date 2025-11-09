@@ -54,7 +54,6 @@ const InvoiceGenerator = ({ transcription, customInstructions }: InvoiceGenerato
 
       if (error) throw error;
 
-      // Parse the JSON response
       let invoiceData;
       try {
         const jsonMatch = data.invoice.match(/```json\n([\s\S]*?)\n```/) || 
@@ -66,7 +65,6 @@ const InvoiceGenerator = ({ transcription, customInstructions }: InvoiceGenerato
         throw new Error('Failed to parse invoice data');
       }
 
-      // Add IDs and editing state to line items
       invoiceData.line_items = invoiceData.line_items.map((item: any, idx: number) => ({
         ...item,
         id: `line-${idx}`,
@@ -107,7 +105,6 @@ const InvoiceGenerator = ({ transcription, customInstructions }: InvoiceGenerato
       line_items: invoice.line_items.map(item => {
         if (item.id === id) {
           const updated = { ...item, [field]: value };
-          // Recalculate line_total if quantity or unit_price changed
           if (field === 'quantity' || field === 'unit_price') {
             updated.line_total = updated.quantity * updated.unit_price;
           }
@@ -133,18 +130,15 @@ const InvoiceGenerator = ({ transcription, customInstructions }: InvoiceGenerato
     const pageWidth = doc.internal.pageSize.width;
     let yPos = 20;
 
-    // Header
     doc.setFontSize(20);
     doc.text('INVOICE', pageWidth / 2, yPos, { align: 'center' });
     yPos += 15;
 
-    // Invoice details
     doc.setFontSize(10);
     doc.text(`Invoice #: ${invoice.invoice_number}`, 20, yPos);
     doc.text(`Date: ${invoice.date}`, pageWidth - 20, yPos, { align: 'right' });
     yPos += 15;
 
-    // Table header
     doc.setFontSize(9);
     doc.setFont(undefined, 'bold');
     doc.text('Description', 20, yPos);
@@ -154,11 +148,9 @@ const InvoiceGenerator = ({ transcription, customInstructions }: InvoiceGenerato
     doc.text('Total', pageWidth - 20, yPos, { align: 'right' });
     yPos += 7;
 
-    // Line
     doc.line(20, yPos, pageWidth - 20, yPos);
     yPos += 5;
 
-    // Line items
     doc.setFont(undefined, 'normal');
     invoice.line_items.forEach(item => {
       if (item.is_header) {
@@ -173,7 +165,6 @@ const InvoiceGenerator = ({ transcription, customInstructions }: InvoiceGenerato
       yPos += 7;
     });
 
-    // Totals
     yPos += 5;
     doc.line(120, yPos, pageWidth - 20, yPos);
     yPos += 7;
@@ -355,7 +346,5 @@ const InvoiceGenerator = ({ transcription, customInstructions }: InvoiceGenerato
     </Card>
   );
 };
-
-InvoiceGenerator.displayName = "InvoiceGenerator";
 
 export default InvoiceGenerator;
