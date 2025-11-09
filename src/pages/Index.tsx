@@ -33,12 +33,12 @@ const Index = () => {
           />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-          <div className="md:col-span-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <div>
             <VoiceRecorder onTranscription={setTranscription} />
           </div>
           
-          <div className="md:col-span-1">
+          <div>
             <TranscriptionDisplay text={transcription} onChange={setTranscription} />
           </div>
         </div>
