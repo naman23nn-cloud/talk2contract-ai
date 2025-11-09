@@ -514,3 +514,5 @@ export const ContractGenerator = ({ transcription, customInstructions }: Contrac
     </Card>
   );
 };
+
+ContractGenerator.displayName = "ContractGenerator";

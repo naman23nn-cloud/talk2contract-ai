@@ -356,4 +356,6 @@ const InvoiceGenerator = ({ transcription, customInstructions }: InvoiceGenerato
   );
 };
 
+InvoiceGenerator.displayName = "InvoiceGenerator";
+
 export default InvoiceGenerator;
