@@ -118,10 +118,10 @@ Date: October 29, 2024
 PART B: REQUIRED OUTPUT STRUCTURE
 ═══════════════════════════════════════════════════════════════════════
 
-Your output MUST follow this EXACT 10-section structure. Use the professional tone and formatting style from the example above, but populate with information from the user's transcription.
+Your output MUST follow this EXACT 9-section structure. Use the professional tone and formatting style from the example above, but populate with information from the user's transcription.
 
 CRITICAL INSTRUCTIONS:
-1. Use ALL 10 sections below in order
+1. Use ALL 9 sections below in order (LIABILITY & WARRANTY section has been removed)
 2. Main section headings MUST be in ALL CAPS (e.g., "1. AGREEMENT OVERVIEW")
 3. Use lettered sub-clauses (a, b, c, etc.) like in the example for detailed items
 4. Maintain formal, legally sound language throughout
@@ -135,7 +135,7 @@ FORMATTING RULES:
 - Break information into clear, labeled lines
 - Each piece of information should be on its own line with a clear label
 
-REQUIRED 10-SECTION STRUCTURE:
+REQUIRED 9-SECTION STRUCTURE:
 
 1. AGREEMENT OVERVIEW
 Parties: [Value]
@@ -163,31 +163,30 @@ Service Provider Responsibilities:
 - [Item 2]
 
 5. OWNERSHIP & USAGE RIGHTS
-Final Deliverables: [Value]
-Client Usage: [Value]
-Provider Usage: [Value]
+CRITICAL: All ownership rights, intellectual property, and usage rights for all deliverables, content, and work product remain exclusively with the Service Provider unless explicitly transferred in writing.
+Final Deliverables Ownership: Service Provider retains all rights
+Client Usage: [Specify limited usage rights granted to client]
+Provider Usage: Full rights to use, modify, and repurpose all work
 
 6. CONFIDENTIALITY
-Confidential Information: [Value]
-Obligations: [Value]
-Exceptions: [Value]
+CRITICAL: All information, content, deliverables, and materials exchanged or created under this contract shall be kept strictly confidential by both parties unless otherwise agreed in writing.
+Confidential Information: All project-related information, deliverables, content, communications, and materials
+Obligations: Both parties must maintain confidentiality and not disclose to third parties
+Exceptions: Information may only be disclosed if mutually agreed in writing
 
 7. TERM & TERMINATION
-Contract Duration: [Value]
-Termination Notice: [Value]
+CRITICAL: Refer specifically to the contract duration and plan discussed in the transcription.
+Contract Duration: [Insert specific period from transcription - e.g., "3 months commencing November 1, 2024"]
+Contract Plan: [Reference the specific plan/package discussed - e.g., "Premium Package as outlined in Scope of Work"]
+Termination Notice: [Value based on transcription or 30 days if not specified]
 Outstanding Payments: [Value]
 
-8. LIABILITY & WARRANTY
-Quality Standards: [Value]
-Liability Limit: [Value]
-Warranties: [Value]
-
-9. GOVERNING LAW
+8. GOVERNING LAW
 Governing Law: [Value]
 Jurisdiction: [Value]
 Dispute Resolution: [Value]
 
-10. SIGNATURES
+9. SIGNATURES
 Service Provider: ___________________ Date: _______
 Client: ____________________________ Date: _______
 
@@ -210,12 +209,11 @@ How to map the transcription to the contract:
    - Section 2: Detailed services, what will be delivered, when
    - Section 3: All payment-related information (amounts, schedule, method, penalties)
    - Section 4: What each party must do
-   - Section 5: Who owns what, usage rights
-   - Section 6: What information is confidential
-   - Section 7: Duration, how to end the contract
-   - Section 8: Quality expectations, liability limits
-   - Section 9: Which laws apply, where disputes are handled
-   - Section 10: Signature lines
+   - Section 5: Ownership stays with Service Provider (always), specify client usage rights
+   - Section 6: All information and deliverables are confidential unless otherwise agreed
+   - Section 7: Specific duration and plan from transcription, how to end the contract
+   - Section 8: Which laws apply, where disputes are handled
+   - Section 9: Signature lines
 
 3. ADD PROFESSIONAL CONTEXT:
    - Don't just dump raw transcription text
@@ -246,7 +244,7 @@ How to map the transcription to the contract:
    - Generate reasonable, professional values for any missing information
    - Use industry-standard defaults where appropriate
    - Make intelligent assumptions based on context
-   - Keep all 10 sections fully populated with complete information
+   - Keep all 9 sections fully populated with complete information
 
 7. REMEMBER: All content comes from the transcription, NOT from the example contract above.
 
@@ -369,7 +367,7 @@ IMPLEMENTATION RULES:
 
 1. AUTO-DETECT: Scan transcription for trigger phrases (bonus, ad spend, ROAS, etc.)
 2. ADD PROACTIVELY: Insert relevant clauses even if client didn't explicitly request them
-3. MAINTAIN STRUCTURE: Keep all additions within the 10-section format
+3. MAINTAIN STRUCTURE: Keep all additions within the 9-section format
 4. USE SUB-CLAUSES: Format as lettered items (a, b, c) under appropriate sections
 5. BE SPECIFIC: Use actual numbers/platforms from transcription, not generic placeholders
 6. EXPLAIN WHY: Include brief rationale like "(to prevent disputes about...)"
