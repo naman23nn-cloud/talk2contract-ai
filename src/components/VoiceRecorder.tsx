@@ -101,8 +101,8 @@ export const VoiceRecorder = ({ onTranscription }: VoiceRecorderProps) => {
   };
 
   return (
-    <Card className="p-6 bg-card border-border">
-      <div className="flex flex-col items-center gap-4">
+    <Card className="p-6 bg-card border-border h-full min-h-[496px]">
+      <div className="flex flex-col items-center justify-center gap-4 h-full">
         <h2 className="text-xl font-semibold text-foreground">Voice Input</h2>
         
         <div className="relative">
